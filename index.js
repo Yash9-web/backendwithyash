@@ -1,7 +1,7 @@
 const express=require("express");
 const app=express();
 require('dotenv').config()
-const PORT=3000
+const PORT = process.env.PORT || 5000;
 const GithubUser={
   "login": "Yash9-web",
   "id": 114758858,
@@ -44,6 +44,6 @@ app.get("/",(req,res)=>{
 app.get("/github",(req,res)=>{
     res.json(GithubUser);
 })
-app.listen(process.env,()=>{
+app.listen(PORT,()=>{
     console.log(`Server listening at ${process.env}`);
 })
